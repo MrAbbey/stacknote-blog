@@ -1,0 +1,66 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: stacknote-backend
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:local}
+  datasource:
+    url: ${DB_URL:}
+    username: ${DB_USERNAME:}
+    password: ${DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: Asia/Shanghai
+    show-sql: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: false
+    validate-on-migrate: true
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 10MB
+  jackson:
+    time-zone: Asia/Shanghai
+    serialization:
+      write-dates-as-timestamps: false
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+stacknote:
+  site:
+    name: StackNote
+    slogan: 写给工程师的技术笔记
+    description: 每周更新，只讲能落地的经验。从源码断点到发布流水线，把踩过的坑写成可复用的方法。
+    update-frequency: 每周更新
+  upload:
+    dir: ${UPLOAD_DIR:./uploads}
+    max-size-bytes: 5242880
+    content-max-age-seconds: 31536000
+  security:
+    jwt:
+      issuer: stacknote
+      secret: ${JWT_SECRET:}
+      ttl-seconds: 86400
+      remember-me-ttl-seconds: 2592000
+  seed:
+    enabled: false
+  cors:
+    allowed-origins:
+      - http://localhost:3000
+  dashboard:
+    monthly-publish-target: 8

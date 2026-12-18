@@ -1,0 +1,137 @@
+{
+  "ts": "895035",
+  "exportInfo": {
+    "fn": "stacknote-posts-20261217.csv",
+    "rows": 48,
+    "draftRows": 6
+  },
+  "results": [
+    {
+      "id": "TC-ADM-DSH-01/04/05/06/07/08/09/13",
+      "name": "工作台：问候/指标卡/图表/分类分布/最近动态/快捷入口/写新文章",
+      "pass": true,
+      "detail": "问候语/日期/指标(总阅读 128.4k、新增订阅 1,300、本月发布 6、平均 8.2min、完成 75%)/ECharts canvas/分类分布/最近动态/快捷入口 href 均正常"
+    },
+    {
+      "id": "TC-ADM-DSH-02/03 / TC-PH-06/07",
+      "name": "后台侧栏与占位页（草稿箱/分类标签/数据统计/设置）",
+      "pass": true,
+      "detail": "侧栏 7 项齐全；/admin/drafts=200 /admin/categories=200 /admin/analytics=200 /admin/settings=200（ComingSoon，带返回工作台）"
+    },
+    {
+      "id": "TC-ADM-DSH-10",
+      "name": "AUTHOR（林知夏）工作台数据范围",
+      "pass": true,
+      "detail": "林知夏工作台：1 篇待续写 / 1 篇待处理（本人 14 篇：12 发布/1 草稿/1 审核中）"
+    },
+    {
+      "id": "TC-ADM-POST-01/02/03/09",
+      "name": "文章管理：统计卡 48/39/6/3、6 条/页（size=6）、表格列与分页文本",
+      "pass": true,
+      "detail": "rows=6; headers=标题/分类/状态/阅读量/更新时间/操作; 请求含 size=6; 统计/范围文本正确"
+    },
+    {
+      "id": "TC-ADM-POST-04/05/06/07/08/20",
+      "name": "文章管理：关键词/状态/分类/组合筛选、URL 同步、空态、翻页",
+      "pass": true,
+      "detail": "关键词 JSch 筛选/草稿 6 行/草稿+工程实践组合/无结果空态+清除筛选/第 2 页「显示 7-12 / 共 48 篇」均正确，URL 参数同步"
+    },
+    {
+      "id": "TC-ADM-POST-10/11",
+      "name": "导出 CSV（全部 48 行 / 草稿筛选 6 行，UTF-8 BOM 17 列）",
+      "pass": true,
+      "detail": "全部导出 stacknote-posts-20261217.csv：BOM、17 列、48 行；草稿筛选导出 6 行"
+    },
+    {
+      "id": "TC-ADM-EDT-01/20/22",
+      "name": "新建编辑器：空表单不建稿；输入标题 3 秒后自动保存建草稿并改地址",
+      "pass": true,
+      "detail": "空表单等待 4s 未创建草稿；输入标题后自动保存创建草稿 id=94，地址 replace 为 /admin/posts/94/edit，状态「已自动保存」"
+    },
+    {
+      "id": "TC-ADM-EDT-04/05/06/07/08",
+      "name": "摘要软提示、格式工具栏、正文图片上传、底部字数/阅读时长",
+      "pass": true,
+      "detail": "摘要 71/60 标红且不阻止；加粗/H2/引用插入正确；正文图片上传插入 /api/files/2026/12/85acaf6ac5a546a69eaad5de7b1e6d00.png；底部字数/预计阅读实时显示"
+    },
+    {
+      "id": "TC-ADM-EDT-09/10/11/17/18",
+      "name": "分类/子分类联动、标签上限 5、可见性切换、SEO、Slug 自动生成",
+      "pass": true,
+      "detail": "分类联动子分类（工程实践 5 项/设计系统 2 项）；标签 5 个上限生效（第 6 个提示「最多添加 5 个标签」并移除 1 个）；可见性 PRIVATE↔PUBLIC；SEO 已填；Slug 当前自动生成值=\"ui-895035\""
+    },
+    {
+      "id": "TC-ADM-EDT-12/14/19",
+      "name": "定时发布时间校验（过去时间拦截）、Slug 冲突提示「Slug 已存在」",
+      "pass": true,
+      "detail": "过去定时时间被拦截并提示「定时发布时间必须晚于当前时间」；重复 Slug 保存提示「Slug 已存在」"
+    },
+    {
+      "id": "TC-ADM-EDT-15/16/17/18",
+      "name": "封面上传（PNG）与非法文件拦截（txt）",
+      "pass": true,
+      "detail": "非法 .txt 被预校验拦截并提示；PNG 上传成功（toast「封面已上传」），预览 src=/api/files/2026/12/931c2d41e7004c8f94c73b6151ce45ab.png"
+    },
+    {
+      "id": "TC-ADM-EDT-28/23",
+      "name": "预览弹窗渲染当前未保存内容；存草稿（PATCH MANUAL）留在编辑页",
+      "pass": true,
+      "detail": "预览弹窗渲染未保存内容正常；存草稿 toast「已存为草稿」、留在编辑页；后端草稿：status=DRAFT tags=SSH/深色模式/JSch/测试_UI标签_895035 SEO已存 封面=/api/files/2026/12/931c2d41e7004c8f94c73b6151ce45ab.png"
+    },
+    {
+      "id": "TC-ADM-EDT-24/27",
+      "name": "发布文章（ADMIN 立即发布）：确认框→发布成功→跳转列表→公开可访问",
+      "pass": true,
+      "detail": "确认框信息完整；发布成功跳转 /admin/posts；slug=ui-895035；公开详情 HTTP 200 且含正文/踩坑提示；封面/SEO/分类子分类/标签(4)/摘要(>60 软提示保留)已生效"
+    },
+    {
+      "id": "TC-ADM-POST-12/13/15/16/19",
+      "name": "更多操作：查看公开页/撤回发布/删除（取消→确认）；列表与统计同步",
+      "pass": true,
+      "detail": "更多菜单=查看公开页(链接正确)/撤回发布/删除；撤回发布→草稿+公开 404；删除弹窗文案正确，取消不删，确认后物理删除（GET 404）；统计恢复 48/39/6/3"
+    },
+    {
+      "id": "TC-ADM-EDT-25 / TC-LOGIN-03",
+      "name": "AUTHOR（林知夏）发布→审核中；ADMIN 在列表撤回审核→草稿；删除清理",
+      "pass": true,
+      "detail": "AUTHOR 发布→确认框提示审核中→toast「已提交审核」→状态 REVIEWING(submittedAt 写入, 公开 404)；ADMIN 更多→撤回审核→DRAFT(submittedAt 保留)；随后删除清理（GET 404）"
+    },
+    {
+      "id": "TC-ADM-EDT-29",
+      "name": "编辑模式回填与更新（临时文章，API 创建与清理）",
+      "pass": true,
+      "detail": "回填字段全部正确（含子分类12/标签1个/SEO/Slug）；修改标题存草稿后更新原记录（id 不变，slug 保持 ui-edit-fill-895035）"
+    },
+    {
+      "id": "TC-ADM-EDT-30",
+      "name": "编辑不存在的文章 ID → 友好提示不白屏",
+      "pass": true,
+      "detail": "显示错误提示与「返回文章管理」按钮，无白屏/未捕获异常：跳到正文 文章不存在 返回文章管理"
+    },
+    {
+      "id": "TC-ADM-POST-17",
+      "name": "AUTHOR（林知夏）文章管理仅本人 14 篇",
+      "pass": true,
+      "detail": "共 14 篇文章 · 12 已发布 · 1 草稿 · 1 审核中；显示 1-6 / 共 14 篇；未出现他人文章"
+    },
+    {
+      "id": "TC-RESP-DSH-01/POSTL-01/EDT-01(1024)",
+      "name": "平板 1024 后台：图标窄侧栏、表格无阅读量列、编辑器两栏，无溢出",
+      "pass": true,
+      "detail": "侧栏宽 76px（图标窄栏）；表格列=标题/分类/状态/更新时间/操作（无阅读量）；编辑器两栏（设置面板在右）；各页无横向溢出"
+    },
+    {
+      "id": "TC-RESP-DSH-01(390)",
+      "name": "手机 390 工作台：底部 Tab 栏、无横向溢出",
+      "pass": true,
+      "detail": "底部 Tab（工作台/文章/新建/我的）+「我的」弹层可点；无横向溢出"
+    },
+    {
+      "id": "TC-RESP-POSTL-01/EDT-01(390)",
+      "name": "手机 390 文章管理卡片列表与编辑器顶栏/发布设置折叠面板",
+      "pass": true,
+      "detail": "文章管理为卡片列表（无表格、无阅读量）；编辑器顶栏仅返回/状态/发布；发布设置默认 aria-expanded=false，展开后出现分类等设置与预览/存草稿操作行；两页无横向溢出"
+    }
+  ],
+  "pageErrors": []
+}

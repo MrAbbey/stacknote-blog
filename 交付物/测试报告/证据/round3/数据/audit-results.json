@@ -1,0 +1,269 @@
+{
+  "ts": "473912",
+  "results": [
+    {
+      "id": "RESP-AUDIT-1440-home",
+      "name": "1440 home 无横向溢出（clientWidth 口径）",
+      "pass": true,
+      "detail": "cw=1440 sw=1440 status=200"
+    },
+    {
+      "id": "RESP-AUDIT-1440-post",
+      "name": "1440 post 无横向溢出（clientWidth 口径）",
+      "pass": true,
+      "detail": "cw=1440 sw=1440 status=200"
+    },
+    {
+      "id": "RESP-AUDIT-1440-topic",
+      "name": "1440 topic 无横向溢出（clientWidth 口径）",
+      "pass": true,
+      "detail": "cw=1440 sw=1440 status=200"
+    },
+    {
+      "id": "RESP-AUDIT-1440-search",
+      "name": "1440 search 无横向溢出（clientWidth 口径）",
+      "pass": true,
+      "detail": "cw=1440 sw=1440 status=200"
+    },
+    {
+      "id": "RESP-AUDIT-1440-search-empty",
+      "name": "1440 search-empty 无横向溢出（clientWidth 口径）",
+      "pass": true,
+      "detail": "cw=1440 sw=1440 status=200"
+    },
+    {
+      "id": "RESP-AUDIT-1440-search-blank",
+      "name": "1440 search-blank 无横向溢出（clientWidth 口径）",
+      "pass": true,
+      "detail": "cw=1440 sw=1440 status=200"
+    },
+    {
+      "id": "RESP-AUDIT-1440-login",
+      "name": "1440 login 无横向溢出（clientWidth 口径）",
+      "pass": true,
+      "detail": "cw=1440 sw=1440 status=200"
+    },
+    {
+      "id": "RESP-AUDIT-1440-archive",
+      "name": "1440 archive 无横向溢出（clientWidth 口径）",
+      "pass": true,
+      "detail": "cw=1440 sw=1440 status=200"
+    },
+    {
+      "id": "RESP-AUDIT-1440-admin-dashboard",
+      "name": "1440 admin-dashboard 无横向溢出（clientWidth 口径）",
+      "pass": true,
+      "detail": "cw=1440 sw=1440"
+    },
+    {
+      "id": "RESP-AUDIT-1440-admin-posts",
+      "name": "1440 admin-posts 无横向溢出（clientWidth 口径）",
+      "pass": true,
+      "detail": "cw=1440 sw=1440"
+    },
+    {
+      "id": "RESP-AUDIT-1440-admin-editor-new",
+      "name": "1440 admin-editor-new 无横向溢出（clientWidth 口径）",
+      "pass": true,
+      "detail": "cw=1440 sw=1440"
+    },
+    {
+      "id": "RESP-AUDIT-1440-admin-editor-edit1",
+      "name": "1440 admin-editor-edit1 无横向溢出（clientWidth 口径）",
+      "pass": true,
+      "detail": "cw=1440 sw=1440"
+    },
+    {
+      "id": "RESP-AUDIT-1440-admin-drafts",
+      "name": "1440 admin-drafts 无横向溢出（clientWidth 口径）",
+      "pass": true,
+      "detail": "cw=1440 sw=1440"
+    },
+    {
+      "id": "RESP-AUDIT-1024-home",
+      "name": "1024 home 无横向溢出（clientWidth 口径）",
+      "pass": true,
+      "detail": "cw=1024 sw=1024 status=200"
+    },
+    {
+      "id": "RESP-AUDIT-1024-post",
+      "name": "1024 post 无横向溢出（clientWidth 口径）",
+      "pass": true,
+      "detail": "cw=1024 sw=1024 status=200"
+    },
+    {
+      "id": "RESP-AUDIT-1024-topic",
+      "name": "1024 topic 无横向溢出（clientWidth 口径）",
+      "pass": true,
+      "detail": "cw=1024 sw=1024 status=200"
+    },
+    {
+      "id": "RESP-AUDIT-1024-search",
+      "name": "1024 search 无横向溢出（clientWidth 口径）",
+      "pass": true,
+      "detail": "cw=1024 sw=1024 status=200"
+    },
+    {
+      "id": "RESP-AUDIT-1024-search-empty",
+      "name": "1024 search-empty 无横向溢出（clientWidth 口径）",
+      "pass": true,
+      "detail": "cw=1024 sw=1024 status=200"
+    },
+    {
+      "id": "RESP-AUDIT-1024-search-blank",
+      "name": "1024 search-blank 无横向溢出（clientWidth 口径）",
+      "pass": true,
+      "detail": "cw=1024 sw=1024 status=200"
+    },
+    {
+      "id": "RESP-AUDIT-1024-login",
+      "name": "1024 login 无横向溢出（clientWidth 口径）",
+      "pass": true,
+      "detail": "cw=1024 sw=1024 status=200"
+    },
+    {
+      "id": "RESP-AUDIT-1024-archive",
+      "name": "1024 archive 无横向溢出（clientWidth 口径）",
+      "pass": true,
+      "detail": "cw=1024 sw=1024 status=200"
+    },
+    {
+      "id": "RESP-AUDIT-1024-admin-dashboard",
+      "name": "1024 admin-dashboard 无横向溢出（clientWidth 口径）",
+      "pass": true,
+      "detail": "cw=1024 sw=1024"
+    },
+    {
+      "id": "RESP-AUDIT-1024-admin-posts",
+      "name": "1024 admin-posts 无横向溢出（clientWidth 口径）",
+      "pass": true,
+      "detail": "cw=1024 sw=1024"
+    },
+    {
+      "id": "RESP-AUDIT-1024-admin-editor-new",
+      "name": "1024 admin-editor-new 无横向溢出（clientWidth 口径）",
+      "pass": true,
+      "detail": "cw=1024 sw=1024"
+    },
+    {
+      "id": "RESP-AUDIT-1024-admin-editor-edit1",
+      "name": "1024 admin-editor-edit1 无横向溢出（clientWidth 口径）",
+      "pass": true,
+      "detail": "cw=1024 sw=1024"
+    },
+    {
+      "id": "RESP-AUDIT-1024-admin-drafts",
+      "name": "1024 admin-drafts 无横向溢出（clientWidth 口径）",
+      "pass": true,
+      "detail": "cw=1024 sw=1024"
+    },
+    {
+      "id": "RESP-AUDIT-390-home",
+      "name": "390 home 无横向溢出（clientWidth 口径）",
+      "pass": true,
+      "detail": "cw=390 sw=390 status=200"
+    },
+    {
+      "id": "RESP-AUDIT-390-post",
+      "name": "390 post 无横向溢出（clientWidth 口径）",
+      "pass": true,
+      "detail": "cw=390 sw=390 status=200"
+    },
+    {
+      "id": "RESP-AUDIT-390-topic",
+      "name": "390 topic 无横向溢出（clientWidth 口径）",
+      "pass": true,
+      "detail": "cw=390 sw=390 status=200"
+    },
+    {
+      "id": "RESP-AUDIT-390-search",
+      "name": "390 search 无横向溢出（clientWidth 口径）",
+      "pass": true,
+      "detail": "cw=390 sw=390 status=200"
+    },
+    {
+      "id": "RESP-AUDIT-390-search-empty",
+      "name": "390 search-empty 无横向溢出（clientWidth 口径）",
+      "pass": true,
+      "detail": "cw=390 sw=390 status=200"
+    },
+    {
+      "id": "RESP-AUDIT-390-search-blank",
+      "name": "390 search-blank 无横向溢出（clientWidth 口径）",
+      "pass": true,
+      "detail": "cw=390 sw=390 status=200"
+    },
+    {
+      "id": "RESP-AUDIT-390-login",
+      "name": "390 login 无横向溢出（clientWidth 口径）",
+      "pass": true,
+      "detail": "cw=390 sw=390 status=200"
+    },
+    {
+      "id": "RESP-AUDIT-390-archive",
+      "name": "390 archive 无横向溢出（clientWidth 口径）",
+      "pass": true,
+      "detail": "cw=390 sw=390 status=200"
+    },
+    {
+      "id": "RESP-AUDIT-390-admin-dashboard",
+      "name": "390 admin-dashboard 无横向溢出（clientWidth 口径）",
+      "pass": true,
+      "detail": "cw=390 sw=390"
+    },
+    {
+      "id": "RESP-AUDIT-390-admin-posts",
+      "name": "390 admin-posts 无横向溢出（clientWidth 口径）",
+      "pass": true,
+      "detail": "cw=390 sw=390"
+    },
+    {
+      "id": "RESP-AUDIT-390-admin-editor-new",
+      "name": "390 admin-editor-new 无横向溢出（clientWidth 口径）",
+      "pass": true,
+      "detail": "cw=390 sw=390"
+    },
+    {
+      "id": "RESP-AUDIT-390-admin-editor-edit1",
+      "name": "390 admin-editor-edit1 无横向溢出（clientWidth 口径）",
+      "pass": true,
+      "detail": "cw=390 sw=390"
+    },
+    {
+      "id": "RESP-AUDIT-390-admin-drafts",
+      "name": "390 admin-drafts 无横向溢出（clientWidth 口径）",
+      "pass": true,
+      "detail": "cw=390 sw=390"
+    },
+    {
+      "id": "TC-LOGIN-10",
+      "name": "不勾选记住我：会话 Cookie（无 max-age）且可正常访问后台",
+      "pass": true,
+      "detail": "sn_token expires=-1（会话 Cookie），JWT ttl=86400s（24h），可正常访问后台"
+    },
+    {
+      "id": "TC-PUB-SCH-06",
+      "name": "搜索 UI 分页（每页 5 条，翻页保持关键词）",
+      "pass": true,
+      "detail": "total=39，第 1 页 5 条，下一页（page=2）5 条并保持 q=的"
+    },
+    {
+      "id": "TC-ADM-EDT-32 / TC-PUB-POST-12",
+      "name": "存储型 XSS：标题/摘要/标签含脚本，详情页与后台列表/工作台安全转义",
+      "pass": true,
+      "detail": "已发布含 <img onerror>/<script> 的标题/摘要/正文；公开详情、后台文章管理、工作台均未执行脚本（window.__xss undefined、无弹窗），以纯文本显示"
+    },
+    {
+      "id": "TC-ADM-EDT-22",
+      "name": "自动保存失败显示错误态「自动保存失败，点击重试」，恢复后重试成功",
+      "pass": true,
+      "detail": "拦截 PATCH 后显示「自动保存失败，点击重试」，本地编辑内容保留；解除拦截点击状态按钮重试 → 恢复「已自动保存 · HH:mm」"
+    },
+    {
+      "id": "TC-API-COMMON-13 / 基础性能（页面）",
+      "name": "首屏加载耗时记录（首页 / 后台工作台 / 文章详情）",
+      "pass": true,
+      "detail": "{\"home\":{\"totalMs\":2574,\"dcl\":1490,\"load\":2565,\"res\":11},\"post\":{\"totalMs\":991,\"dcl\":660,\"load\":986,\"res\":25},\"login\":{\"totalMs\":494,\"dcl\":144,\"load\":488,\"res\":27},\"admin\":{\"totalMs\":1263,\"note\":\"networkidle(含数据接口)\"}}"
+    }
+  ]
+}

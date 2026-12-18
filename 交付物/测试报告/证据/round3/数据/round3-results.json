@@ -1,0 +1,23 @@
+{
+  "ts": "616744",
+  "results": [
+    {
+      "id": "REG-BUG09 / TC-PUB-POST-22",
+      "name": "BUG-09 回归：正文超长不可断词（300 字符普通段落/长 URL/长行内代码）在 1440 与 390 换行不溢出，长代码行仍块内滚动",
+      "pass": true,
+      "detail": "1440px: cw=1440 sw=1440; 段落(scrollW=760/clientW=760) 换行; 长URL(scrollW=760/clientW=760)换行; 行内代码(0/0); 代码块 pre scrollW=2099>clientW=758 块内滚动(code宽2067px) ｜ 390px: cw=390 sw=390; 段落(scrollW=358/clientW=358) 换行; 长URL(scrollW=358/clientW=358)换行; 行内代码(0/0); 代码块 pre scrollW=2099>clientW=356 块内滚动(code宽2067px)"
+    },
+    {
+      "id": "TC-PUB-POST-08",
+      "name": "文章详情排版与代码块回归（JSch）：标题/段落/列表/代码块语言标签/复制按钮/行内代码/无溢出",
+      "pass": true,
+      "detail": "JSch 详情 1440/390：无整页溢出；标题/段落/列表/行内代码/代码块(≥2)/提示块/正文图片均渲染正常；代码块语言标签存在；点击复制代码→「已复制」；0 pageerror"
+    },
+    {
+      "id": "TC-ADM-EDT-28（预览加固）",
+      "name": "编辑器预览弹窗渲染含超长不可断词的正文：弹窗内换行不溢出",
+      "pass": true,
+      "detail": "预览弹窗渲染标题/正文含 320 字符连续词与 180 字符 URL，弹窗与内容区 scrollWidth=clientWidth（无横向溢出）：{\"dlgCw\":1440,\"dlgSw\":1440,\"bodyCw\":766,\"bodySw\":766}；关闭后回到编辑页"
+    }
+  ]
+}

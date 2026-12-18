@@ -1,0 +1,29 @@
+{
+  "ts": "275103",
+  "results": [
+    {
+      "id": "REG-BUG05 / TC-API-AUTH-05 / TC-LOGIN-08",
+      "name": "BUG-05 回归：登录邮箱先 trim 后转小写校验",
+      "pass": true,
+      "detail": "\" You@StackNote.dev \"→200(email=you@stacknote.dev)；大小写→200；abc→422(邮箱格式不正确)；空白→422；带空格+错密码→401统一文案；不存在→401统一文案"
+    },
+    {
+      "id": "REG-BUG08 / TC-API-AUTH-08 / TC-API-AUTH-12",
+      "name": "BUG-08 回归：JWT 签发/校验 HS256，旧 HS512 令牌 401，四类令牌错误仍正确",
+      "pass": true,
+      "detail": "alg=HS256 签名验证一致；Claims 齐全；ttl 2592000s/86400s；旧 HS512 令牌→401 AUTH_TOKEN_INVALID；过期→401 AUTH_TOKEN_EXPIRED；篡改→401 AUTH_TOKEN_INVALID；无令牌→401 AUTH_TOKEN_MISSING；登出→401 AUTH_TOKEN_REVOKED；其他令牌仍有效"
+    },
+    {
+      "id": "REG-BUG07 / TC-API-PUB-03",
+      "name": "BUG-07 回归：/api/public/home size 夹取 1–12，默认 3",
+      "pass": true,
+      "detail": "默认 size=3/3 条/13 页；size=13→size=12 返回 12 条；size=100→12；size=0/-5→1；page=2 正常；featured/author/hotTags/stats 字段无回归"
+    },
+    {
+      "id": "REG-SMOKE-API",
+      "name": "接口冒烟：stats/列表/筛选/详情/搜索/订阅幂等/上传/导出/发布撤回删除",
+      "pass": true,
+      "detail": "stats 48/39/6/3；列表 size=6 8 页；JSch 详情 toc 26；搜索对比度 3 条；订阅归一化+幂等；PNG 上传可访问；导出 BOM+无令牌 401；新建→发布→公开 200→撤回→删除后统计恢复"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+# ===== 敏感配置（绝不提交）=====
+# 本地数据库连接与 JWT 密钥配置（仅保留 application-local.example.yml 模板入库）
+backend/src/main/resources/application-local.yml
+.env
+.env.local
+.env.*.local
+frontend/.env.local
+frontend/.env.*.local
+
+# ===== 后端构建产物与运行时文件 =====
+backend/target/
+backend/uploads/
+backend/*.log
+backend/.idea/
+backend/*.iml
+
+# ===== 前端依赖与构建产物 =====
+frontend/node_modules/
+frontend/.next/
+frontend/.next-verify/
+frontend/out/
+frontend/next-env.d.ts
+frontend/*.tsbuildinfo
+*.tsbuildinfo
+
+# ===== 通用 =====
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml

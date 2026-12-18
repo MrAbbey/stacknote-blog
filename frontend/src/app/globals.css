@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-inter: 'Inter', 'Noto Sans SC', system-ui, sans-serif;
+  --font-noto-sans-sc: 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --font-jetbrains-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --color-brand: #ff5a36;
+  --color-accent: #4cc9f0;
+  --color-bg-base: #0b0d10;
+  --color-surface-card: #161a20;
+  --color-surface-panel: #1e242c;
+  --color-surface-input: #0e1116;
+  --color-line: #2a323c;
+  --color-ink-primary: #f2f5f8;
+  --color-ink-secondary: #d5dee8;
+  --color-ink-muted: #a7b2c0;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background-color: #0b0d10;
+  color: #f2f5f8;
+  font-family: var(--font-inter), var(--font-noto-sans-sc), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(255, 90, 54, 0.35);
+}
+
+/* 滚动条 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2a323c transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #2a323c;
+  border-radius: 9999px;
+}
+
+/* 搜索关键词高亮 */
+mark.sn-mark {
+  background: transparent;
+  color: #ff8a5c;
+  font-weight: 600;
+  padding: 0;
+}
+
+/* 代码高亮（hljs 深色 token 配色） */
+.hljs {
+  color: #d5dee8;
+  background: transparent;
+}
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-tag,
+.hljs-name,
+.hljs-section {
+  color: #ff7a59;
+}
+.hljs-string,
+.hljs-attr,
+.hljs-attribute,
+.hljs-meta .hljs-string,
+.hljs-regexp {
+  color: #4cc9f0;
+}
+.hljs-comment,
+.hljs-quote {
+  color: #6e7a88;
+  font-style: italic;
+}
+.hljs-number,
+.hljs-literal,
+.hljs-symbol,
+.hljs-bullet {
+  color: #ffd166;
+}
+.hljs-title,
+.hljs-title.function_,
+.hljs-built_in,
+.hljs-type,
+.hljs-class .hljs-title {
+  color: #d5dee8;
+}
+.hljs-variable,
+.hljs-template-variable,
+.hljs-params {
+  color: #a7b2c0;
+}
+.hljs-meta {
+  color: #ff7a59;
+}
+.hljs-addition {
+  color: #34d399;
+}
+.hljs-deletion {
+  color: #f87171;
+}
+
+@keyframes sn-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.sn-fade-in {
+  animation: sn-fade-in 0.16s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

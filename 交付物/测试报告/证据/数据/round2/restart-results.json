@@ -1,0 +1,91 @@
+{
+  "ts": "524249",
+  "pid": "156480",
+  "bootSec": 1.8,
+  "downtime": {
+    "dsh": "跳到正文 S StackNote 内容 工作台 文章管理 新建文章 草稿箱 分类标签 数据 数据统计 设置 作 加载中… 作者 工作台数据加载失败 请求失败，请稍后重试 重试",
+    "posts": "跳到正文 S StackNote 内容 工作台 文章管理 新建文章 草稿箱 分类标签 数据 数据统计 设置 作 加载中… 作者 文章管理 新建文章 全部文章 0 已发布 0 草稿 0 待续写 审核中 0 待处理 全部状态 已发布 审核中 草稿 定时发布 全部分类 导出 请求失败，请稍后重试 重试",
+    "home": {
+      "status": 500,
+      "ms": 222
+    },
+    "homeBrowser": "跳到正文 ERROR 内容加载失败，请稍后重试 服务暂时不可用，你可以重试或稍后再访问。 重试",
+    "post": {
+      "status": 500
+    }
+  },
+  "results": [
+    {
+      "id": "SETUP-SCHEDULED",
+      "name": "创建定时发布文章（publishAt = now+60s，SCHEDULED）",
+      "pass": true,
+      "detail": "id=91 slug=524249 publishAt=2026-12-17T21:03:07.669+08:00（已上线前公开 404）"
+    },
+    {
+      "id": "STOP-BACKEND",
+      "name": "停止后端进程（taskkill）并验证 8080 不可用",
+      "pass": true,
+      "detail": "killed PID=156480; 8080 连接失败"
+    },
+    {
+      "id": "TC-ADM-DSH-12",
+      "name": "工作台接口异常：错误态 + 重试按钮，不白屏",
+      "pass": true,
+      "detail": "页面文本：跳到正文 S StackNote 内容 工作台 文章管理 新建文章 草稿箱 分类标签 数据 数据统计 设置 作 加载中… 作者 工作台数据加载失败 请求失败，请稍后重试 重试…"
+    },
+    {
+      "id": "TC-ADM-POST-22",
+      "name": "文章管理接口异常：错误提示/重试，不白屏",
+      "pass": true,
+      "detail": "页面文本：跳到正文 S StackNote 内容 工作台 文章管理 新建文章 草稿箱 分类标签 数据 数据统计 设置 作 加载中… 作者 文章管理 新建文章 全部文章 0 已发布 0 草稿 0 待续写 审核中 0 待处理 全部状态 已发布 审核中 草…"
+    },
+    {
+      "id": "TC-PUB-HOME-20",
+      "name": "后端不可用时首页：友好错误/降级页，不白屏/不裸 500",
+      "pass": true,
+      "detail": "HTTP 500，页面文本片段：跳到正文 ERROR 内容加载失败，请稍后重试 服务暂时不可用，你可以重试或稍后再访问。 重试…"
+    },
+    {
+      "id": "TC-PUB-POST-23",
+      "name": "后端不可用时文章详情：友好错误/降级页，不白屏",
+      "pass": true,
+      "detail": "HTTP 500，页面文本片段：跳到正文 ERROR 内容加载失败，请稍后重试 服务暂时不可用，你可以重试或稍后再访问。 重试…"
+    },
+    {
+      "id": "TC-LOGIN-20（接口失败回退）",
+      "name": "后端不可用时登录页：品牌统计回退静态「39 篇文章 · 12 个专题 · 每周更新」",
+      "pass": false,
+      "detail": "browser fallback missing: 跳到正文 S StackNote 内容 工作台 文章管理 新建文章 草稿箱 分类标签 数据 数据统计 设置 作 加载中… 作者 工作台数据加载失败 请求失败，请稍后重试 重试"
+    },
+    {
+      "id": "START-BACKEND",
+      "name": "重新启动后端 jar（detached，启动日志写入临时文件），等待 8080 就绪",
+      "pass": true,
+      "detail": "后端重启耗时 1.8s；PID 监听 8080：154512"
+    },
+    {
+      "id": "TC-API-COMMON-15",
+      "name": "后端重启后种子幂等：users 非空跳过写入，业务数据无重复",
+      "pass": true,
+      "detail": "重启后 stats={\"total\":49,\"published\":40,\"draft\":6,\"reviewing\":3,\"scheduled\":1,\"publishedPercent\":81.6,\"totalChangeFromLastMonth\":7}；topics=5；公开 postCount=39（含/不含到点测试文章）；JSch slug 仍唯一 1 篇；测试文章 1 篇；日志跳过行=\"未匹配到关键词（以数据计数无重复为准）\"；种子未重复写入"
+    },
+    {
+      "id": "TC-API-ADMIN-33",
+      "name": "定时文章：重启后到点由 PublishScheduler 自动上线，published_at=publish_at，不提前可见",
+      "pass": true,
+      "detail": "重启完成时距到点 0s；到点前公开=404(404)；到点后 71s 轮询上线 HTTP 200；后台 displayStatus=PUBLISHED，published_at=2026-12-17T21:03:07.669+08:00 与 publish_at=2026-12-17T21:03:07.669+08:00 一致（误差≤1.5s）；动态=\"「测试_重启补齐_524249」定时发布成功\""
+    },
+    {
+      "id": "POST-RESTART-UI",
+      "name": "重启后浏览器：重新登录后台页面正常加载（新 HS256 令牌）",
+      "pass": false,
+      "detail": "page.fill: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#login-email')\u001b[22m\n"
+    },
+    {
+      "id": "CLEANUP",
+      "name": "删除定时测试文章并恢复统计 48/39/6/3/0",
+      "pass": true,
+      "detail": "已删除测试文章 id=91；stats 恢复 {\"total\":48,\"published\":39,\"draft\":6,\"reviewing\":3,\"scheduled\":0,\"publishedPercent\":81.3,\"totalChangeFromLastMonth\":6}；后端 PID=154512 监听 8080 保持运行"
+    }
+  ]
+}

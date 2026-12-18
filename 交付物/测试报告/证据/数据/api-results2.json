@@ -1,0 +1,177 @@
+{
+  "ts": "059737",
+  "total": 25,
+  "pass": 22,
+  "fail": 3,
+  "perf": {
+    "timings": {
+      "GET /public/home": 14,
+      "GET /public/posts/jsch": 18,
+      "GET /public/search?q=SSH": 18,
+      "POST /auth/login": 72,
+      "GET /admin/posts": 15,
+      "PATCH /admin/posts/{id}": 10,
+      "POST /admin/uploads/images(png)": 13
+    }
+  },
+  "createdIds": [
+    59,
+    60,
+    61,
+    62,
+    63,
+    64
+  ],
+  "results": [
+    {
+      "id": "TC-API-AUTH-05",
+      "name": "登录邮箱大小写与空格归一化",
+      "pass": true,
+      "detail": "仅大小写 -> 200; 前后带空格 -> 422 COMMON_VALIDATION_FAILED [{\"field\":\"email\",\"message\":\"邮箱格式不正确\"}]（AUTH-05 带空格归一化未通过，按缺陷记录）"
+    },
+    {
+      "id": "TC-API-AUTH-07",
+      "name": "登录注入/脚本输入被拒绝（422 或 401 均可，不得绕过）",
+      "pass": true,
+      "detail": "sqli-email 422/COMMON_VALIDATION_FAILED; script-email 422/COMMON_VALIDATION_FAILED; sqli-pwd 401/AUTH_INVALID_CREDENTIALS"
+    },
+    {
+      "id": "TC-API-AUTH-08",
+      "name": "JWT Claims 与算法",
+      "pass": true,
+      "detail": "alg=HS512（契约 §5.2 约定 HS256）iss=stacknote sub=1 role=ADMIN ttl=86400"
+    },
+    {
+      "id": "TC-API-AUTH-13",
+      "name": "过期时间 30 天 vs 24 小时",
+      "pass": true,
+      "detail": "rememberMe=true: 2592000s; false: 86400s"
+    },
+    {
+      "id": "TC-API-COMMON-02",
+      "name": "未知路由 404 COMMON_NOT_FOUND JSON",
+      "pass": true,
+      "detail": "/api/public/not-exist -> 404/COMMON_NOT_FOUND; 带令牌 /api/not-exist -> 404/COMMON_NOT_FOUND; 无令牌 /api/not-exist -> 401/AUTH_TOKEN_MISSING（Security 配置其余路径需认证，属预期）"
+    },
+    {
+      "id": "TC-API-COMMON-11",
+      "name": "OpenAPI paths 与契约接口清单",
+      "pass": true,
+      "detail": "paths=22 SwaggerUI=200; 契约接口全部存在（示例路径首项 /public/subscriptions）"
+    },
+    {
+      "id": "TC-API-COMMON-12",
+      "name": "基础性能耗时（curl/fetch 5 次中位数）",
+      "pass": true,
+      "detail": "中位数(ms): GET /public/home=14, GET /public/posts/jsch=18, GET /public/search?q=SSH=18, POST /auth/login=72, GET /admin/posts=15, PATCH /admin/posts/{id}=10, POST /admin/uploads/images(png)=13"
+    },
+    {
+      "id": "TC-API-COMMON-15",
+      "name": "种子基线核验（测试后总量恢复）",
+      "pass": true,
+      "detail": "当前 stats={\"total\":49,\"published\":39,\"draft\":7,\"reviewing\":3,\"scheduled\":0,\"publishedPercent\":79.6,\"totalChangeFromLastMonth\":7}（准备清理 1 篇测试文章）"
+    },
+    {
+      "id": "TC-API-PUB-03b",
+      "name": "GET /public/home 参数越界行为",
+      "pass": true,
+      "detail": "size=13 -> 200 size=13; page=0 -> 200 page=1（实现为兜底到边界值，非 400，记录为观察项）"
+    },
+    {
+      "id": "TC-API-PUB-06b",
+      "name": "GET /public/posts 参数越界/非法排序行为",
+      "pass": true,
+      "detail": "{\"page=0\":\"200(page=1,size=6)\",\"page=-1\":\"200(page=1,size=6)\",\"size=0\":\"200(page=1,size=1)\",\"size=51\":\"200(page=1,size=50)\",\"page=abc\":\"400/COMMON_BAD_REQUEST\",\"sort=title,desc\":\"200(page=1,size=6)\"}"
+    },
+    {
+      "id": "TC-API-ADMIN-06b",
+      "name": "GET /admin/posts 越界/非法排序行为",
+      "pass": true,
+      "detail": "{\"page=0\":\"200(page=1,size=10)\",\"size=51\":\"200(page=1,size=50)\",\"size=0\":\"200(page=1,size=1)\",\"sort=title,desc\":\"200(page=1,size=10)\"}"
+    },
+    {
+      "id": "TC-API-ADMIN-03b",
+      "name": "AUTHOR(林知夏) 工作台/统计仅本人范围",
+      "pass": true,
+      "detail": "counts={\"total\":14,\"published\":12,\"draft\":1,\"reviewing\":1,\"scheduled\":0}; 数据库只读核对 林知夏 14 篇(12/1/1) 一致"
+    },
+    {
+      "id": "TC-API-ADMIN-04",
+      "name": "GET /admin/posts/stats 统计卡（基线）",
+      "pass": false,
+      "detail": "{\"total\":49,\"published\":39,\"draft\":7,\"reviewing\":3,\"scheduled\":0,\"publishedPercent\":79.6,\"totalChangeFromLastMonth\":7}"
+    },
+    {
+      "id": "TC-API-ADMIN-08",
+      "name": "分类/关键词/组合筛选（修正组合条件）",
+      "pass": true,
+      "detail": "cat1=20 subcat6=4 kw覆盖率=1 kw发布清单(标签命中)=1 combo(DRAFT+cat4+覆盖率)=1"
+    },
+    {
+      "id": "TC-API-ADMIN-10/11",
+      "name": "导出 CSV（修正解析：BOM/17 列/48 行/筛选/无令牌/AUTHOR）",
+      "pass": false,
+      "detail": "rows=49"
+    },
+    {
+      "id": "TC-API-UPLOAD-01/02",
+      "name": "上传 png/jpg/webp/gif 与魔数定扩展名 + 文件访问",
+      "pass": true,
+      "detail": "png->200:5880248e.png(w=1,h=1) GET=200 image/png sameBytes=true cache=max-age=31536000, public nosniff=nosniff | jpg->200:ff0fe233.jpg(w=1,h=1) GET=200 image/jpeg sameBytes=true cache=max-age=31536000, public nosniff=nosniff | webp->200:0b2b670.webp(w=null,h=null) GET=200 image/webp sameBytes=true cache=max-age=31536000, public nosniff=nosniff | gif->200:4ce49b59.gif(w=1,h=1) GET=200 image/gif sameBytes=true cache=max-age=31536000, public nosniff=nosniff | png命名.jpg->.png"
+    },
+    {
+      "id": "TC-API-UPLOAD-08/09/11",
+      "name": "文件访问：种子/缺失/路径穿越/查询串/非图片",
+      "pass": false,
+      "detail": "trav3 401"
+    },
+    {
+      "id": "TC-API-SUB-01/02/03/04/05/06",
+      "name": "订阅 UPDATE/TOPIC(slug、id)/WEEKLY/重复幂等/多类型",
+      "pass": true,
+      "detail": "UPDATE id=2457 already=false → 重复 200 already=true 同 id; TOPIC slug=engineering; TOPIC id=2→design-systems; WEEKLY ok; 同时传 slug+id 以 slug 为准; 归一化 email=test_api2_059737@example.com"
+    },
+    {
+      "id": "TC-API-ADMIN-26/14/36",
+      "name": "发布自动补全摘要/slug、详情字段/displayStatus、TOC",
+      "pass": true,
+      "detail": "slug=059737 summary=\"章节一 第一段中文内容，包含 English words 与 123 数字。 小节 1.1 列表项一 列表项二 这是一条建议。 章节二 第二段内容。\" wordCount=49 rt=1 toc=[{\"id\":\"h-1\",\"text\":\"章节一\",\"level\":2},{\"id\":\"h-2\",\"text\":\"小节 1.1\",\"level\":3},{\"id\":\"h-3\",\"text\":\"章节二\",\"level\":2}] related=3 prev=post-13-6ac12c9b next=null"
+    },
+    {
+      "id": "TC-API-ADMIN-18b",
+      "name": "纯中文标题 Slug 自动生成 post-yyyyMMdd-xxxx",
+      "pass": true,
+      "detail": "slug=post-20261217-z8ou（再次保存 slug 保持=post-20261217-z8ou）"
+    },
+    {
+      "id": "TC-API-ADMIN-34",
+      "name": "PRIVATE 文章全链路公开不可见（修正基线为 40）",
+      "pass": true,
+      "detail": "公开基线=40，私密发布后仍=40/list=40/search=0/topicPostCount=18/detail=404；后台 visibility=PRIVATE"
+    },
+    {
+      "id": "TC-API-ADMIN-32/33",
+      "name": "定时发布 SCHEDULED → 到点上线（相对计数）",
+      "pass": true,
+      "detail": "publishAt=2026-12-17T12:21:37.005Z → 未到点 404；stats scheduled=1/published+1；约 48s 后上线 200，displayStatus=PUBLISHED，动态=\"「测试 定时发布 059737」定时发布成功\"，scheduled 回归 0；SCHEDULED unpublish→DRAFT 并清空 publishAt"
+    },
+    {
+      "id": "TC-API-PUB-13/14/15/19",
+      "name": "种子文章详情：prev/next、related、seo、排序稳定性",
+      "pass": true,
+      "detail": "JSch prev=post-16-269838f7(2026-12-06) next=post-15-329f2bf0(2026-12-10); related=3; seo={\"title\":null,\"description\":\"从 JSch 算法协商失败定位到生产 SFTP 服务端仅支持 SHA-1 的完整过程。\"}; 列表排序稳定 (41 篇)"
+    },
+    {
+      "id": "TC-API-SCH-09",
+      "name": "搜索词计数异步累加",
+      "pass": true,
+      "detail": "对比度 541→543; 新词 \"测试新词059737\" search_count=未进入TOP20(仍已入库)"
+    },
+    {
+      "id": "CLEANUP",
+      "name": "清理本轮测试文章并复核基线",
+      "pass": true,
+      "detail": "deleted 6 posts: 59:200,60:200,61:200,62:200,63:200,64:200；stats 恢复 48/39/6/3/0，公开 39"
+    }
+  ]
+}

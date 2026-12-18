@@ -1,0 +1,17 @@
+{
+  "ts": "424322",
+  "results": [
+    {
+      "id": "TC-ADM-EDT-12 / TC-ADM-POST-11/13（UI 定时发布）",
+      "name": "新建并按未来时间定时发布→确认框→toast「已设置定时发布」→列表 SCHEDULED 徽标→撤回发布→删除",
+      "pass": true,
+      "detail": "确认框显示「定时 2026-12-18 22:43」；toast「已设置定时发布」；API displayStatus=SCHEDULED/publishedAt=null；SCHEDULED 筛选 1 篇徽标「定时发布」；更多菜单含撤回发布/删除（无查看公开页）；撤回发布→DRAFT 清空 publishAt；删除后统计恢复 48/39/6/3/0"
+    },
+    {
+      "id": "TC-ADM-EDT-34",
+      "name": "编辑器有未保存修改时刷新触发 beforeunload 离开提醒",
+      "pass": true,
+      "detail": "刷新时触发 dialog type=beforeunload，取消后停留在 /admin/posts/74/edit；临时数据已清理"
+    }
+  ]
+}

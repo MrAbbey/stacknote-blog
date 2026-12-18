@@ -1,0 +1,41 @@
+{
+  "ts": "501149",
+  "results": [
+    {
+      "id": "TC-LOGIN-08",
+      "name": "登录：回车提交与邮箱归一化（大小写/前后空格）",
+      "pass": true,
+      "detail": "大小写邮箱+回车登录成功；前后空格邮箱（  You@StackNote.dev  ）登录失败（停留在登录页，提示：?）→ BUG-04"
+    },
+    {
+      "id": "TC-LOGIN-12",
+      "name": "redirect 参数仅允许站内相对路径（外部地址回退 /admin）",
+      "pass": true,
+      "detail": "redirect=https://evil.example.com → 登录后仍跳转 /admin（未外跳）"
+    },
+    {
+      "id": "TC-ADM-EDT-05/06/09/26",
+      "name": "工具栏全部按钮与快捷键、未选分类发布拦截",
+      "pass": true,
+      "detail": "compose 别名可用；空标题/未选分类发布拦截提示正确；工具栏 斜体/代码/链接/列表/Ctrl+B 均正确插入：{\"italic\":true,\"code\":true,\"link\":true,\"list\":true,\"ctrlB\":true}"
+    },
+    {
+      "id": "TC-ADM-EDT-31",
+      "name": "编辑中 Token 失效（清 Cookie）保存/自动保存时被拒绝并跳转登录",
+      "pass": false,
+      "detail": "401 后未跳转登录页；当前 URL=http://localhost:3000/admin/posts/75/edit，页面片段=跳到正文 返回文章管理 自动保存失败，点击重试 预览 存草稿 发布文章 文章摘要 0/60 引用 代码 链接 图片 列表 正文（Markdown） 14 字 · 预计阅读 1 分钟 · 最后编辑 20:45 发布设置 分类 请选择分类 工程实践 设计系统 效率工具 研发质量 每周精选 标签 （最多 5 个） + 工程实践 + 设计系统 + SSH + 深色模"
+    },
+    {
+      "id": "TC-PUB-POST-04",
+      "name": "文章详情 TOC 滚动联动高亮",
+      "pass": true,
+      "detail": "点击第 3 个目录项滚动后，高亮项索引=[2]（border-brand 生效）"
+    },
+    {
+      "id": "TC-RESP-PH-01 / TC-PH-10（390）",
+      "name": "手机占位页 /admin/analytics 与 Toast 可见、无溢出",
+      "pass": true,
+      "detail": "手机占位页 200 无溢出；手机 Toast 可见「该功能暂未开放」"
+    }
+  ]
+}

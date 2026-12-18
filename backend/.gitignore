@@ -1,0 +1,15 @@
+# 构建产物
+target/
+
+# 本地上传与种子图片
+uploads/
+
+# 本地敏感配置（含数据库凭据与 JWT 密钥），不要提交
+src/main/resources/application-local.yml
+.env.local
+
+# 日志与 IDE
+*.log
+.idea/
+*.iml
+.vscode/

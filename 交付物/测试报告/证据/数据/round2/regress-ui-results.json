@@ -1,0 +1,71 @@
+{
+  "ts": "398911",
+  "results": [
+    {
+      "id": "REG-BUG02 / TC-PUB-HOME-02",
+      "name": "BUG-02 回归：/topics → /topics/engineering；浏览器点击导航「专题」进入专题页",
+      "pass": true,
+      "detail": "导航「专题」→ /topics/engineering，页面显示「工程实践 / 17 篇文章」；无未捕获异常"
+    },
+    {
+      "id": "REG-BUG01 / TC-RESP-DSH-01 / TC-RESP-01",
+      "name": "BUG-01 回归：手机 390 工作台无横向溢出，底部 Tab 栏贴底可点，「我的」弹层可打开",
+      "pass": true,
+      "detail": "390 工作台：clientWidth=390 scrollWidth=390（无溢出）；底部 Tab 栏 x=0 y=779 w=390 h=65（bottom=844=视口高 844）；点「我的」→ 打开「我的账户」底部弹层（含退出登录）；文章管理/编辑器 390 亦无溢出"
+    },
+    {
+      "id": "REG-BUG04 / TC-ADM-EDT-02",
+      "name": "BUG-04 回归：返回文章管理时弹确认（取消 / 放弃修改并离开 / 保存草稿并离开）",
+      "pass": true,
+      "detail": "弹窗「有尚未保存的修改」含 取消/放弃修改并离开/保存草稿并离开；取消→留在 /admin/posts/new 且标题保留；保存草稿并离开→跳 /admin/posts 且后台草稿已创建（已清理）；放弃修改并离开→跳 /admin/posts 且后台 0 条草稿"
+    },
+    {
+      "id": "REG-BUG06 / TC-ADM-EDT-19",
+      "name": "BUG-06 回归：Slug 冲突显示字段级红色「Slug 已存在」+ aria-invalid，修改后清除并可保存",
+      "pass": true,
+      "detail": "冲突时停留编辑页，Slug 输入框下显示「Slug 已存在」且 aria-invalid=true（未保存）；修改为唯一 slug 后错误清除，存草稿成功（最终 slug=ui-regress-slug-398911，测试草稿已清理）"
+    },
+    {
+      "id": "REG-BUG03 / TC-ADM-EDT-31",
+      "name": "BUG-03 回归：编辑中令牌失效（401）清 Cookie 跳 /login?redirect=…；登录页输错不循环；重登回跳编辑页",
+      "pass": true,
+      "detail": "清除 Cookie 后编辑触发自动保存 → 401 → 自动清 sn_token 并跳转 /login?redirect=%2Fadmin%2Fposts%2F88%2Fedit；登录页输错密码仅提示「邮箱或密码错误」不循环；重新登录后回跳 /admin/posts/88/edit 且标题回填（临时草稿已清理）"
+    },
+    {
+      "id": "TC-PUB-POST-16",
+      "name": "文章详情上一篇/下一篇首末篇边界（null）",
+      "pass": true,
+      "detail": "最早公开文章 post-46-112d21a8(2026-10-07) prev=null next=post-45-26a4378c；最新公开文章 post-13-6ac12c9b(2026-12-14) next=null prev=post-14-a89f60d7"
+    },
+    {
+      "id": "TC-PUB-POST-22",
+      "name": "超长标题/摘要/正文排版（1440 与 390 无溢出）",
+      "pass": false,
+      "detail": "1440 overflow {\"cw\":1440,\"sw\":3143,\"iw\":1440}"
+    },
+    {
+      "id": "TC-PUB-CAT-06",
+      "name": "专题页越界页码（page=999）不报错",
+      "pass": true,
+      "detail": "HTTP 200；页面正常渲染专题头（工程实践），文章卡片数=0（空列表/空态或回退，未崩溃）；无未捕获异常"
+    },
+    {
+      "id": "TC-PUB-POST-24",
+      "name": "详情页 SEO meta 基础核对",
+      "pass": true,
+      "detail": "<title>=JSch 算法协商失败：一次 SSH 握手超时的完整排查 · StackNote；meta description=\"从 JSch 算法协商失败定位到生产 SFTP 服务端仅支持 SHA-1 的完整过程。\"；og:title=JSch 算法协商失败：一次 SSH 握手超时的完整排查；canonical=http://localhost:3000/posts/jsch-ssh-negotiation-failure"
+    },
+    {
+      "id": "TC-RESP-06",
+      "name": "视口连续切换重排（1440→1024→390→1440 首页与后台工作台）",
+      "pass": true,
+      "detail": "首页切换：1440:ok(sw=1440) → 1024:ok(sw=1024) → 390:ok(sw=390) → 1440:ok(sw=1440)（1024 侧栏可见/390 汉堡出现无侧栏）；工作台切换：1440:ok(sw=1440,canvas=692) → 1024:ok(sw=1024,canvas=858) → 390:ok(sw=390,canvas=324) → 1440:ok(sw=1440,canvas=692)（图表 canvas 随视口重排且不溢出）"
+    },
+    {
+      "id": "REG-SMOKE-UI",
+      "name": "公开站/搜索/登录 回归冒烟（无未捕获异常）",
+      "pass": true,
+      "detail": "首页/详情/搜索/专题/登录页均正常，0 个未捕获异常"
+    }
+  ]
+}

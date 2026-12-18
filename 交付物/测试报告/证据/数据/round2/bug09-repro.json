@@ -1,0 +1,22 @@
+{
+  "slug": "114300",
+  "content": "段落含 300 字符连续不可断字符串 + 超长代码行",
+  "checks": [
+    {
+      "viewport": 1440,
+      "cw": 1440,
+      "sw": 3143,
+      "pWidth": 760,
+      "pRight": 944,
+      "pScrollW": 2959
+    },
+    {
+      "viewport": 390,
+      "cw": 390,
+      "sw": 2975,
+      "pWidth": 358,
+      "pRight": 374,
+      "pScrollW": 2959
+    }
+  ]
+}
