@@ -202,6 +202,34 @@ npm run dev:mock            # NEXT_PUBLIC_API_MODE=mock
 | `http://localhost:3000/login` | 作者登录（登录后进入 `http://localhost:3000/admin`） |
 | `http://localhost:8080/api/swagger-ui.html` | 后端 API 文档 |
 
+### 5. Docker Compose 一键部署（服务器 / 容器环境）
+
+仓库已内置 `docker-compose.yml` 与前后端多阶段 `Dockerfile`，一条命令即可启动 **MySQL 8 + 后端 + 前端** 三个容器：
+
+```bash
+# 1. 准备环境变量（.env 已被 .gitignore 忽略，不会提交）
+cp .env.example .env
+# 编辑 .env：必填 MYSQL_PASSWORD、MYSQL_ROOT_PASSWORD、JWT_SECRET（至少 32 字节随机串），
+#           并按服务器地址修改 SITE_URL（如 http://<服务器IP>:3000）
+
+# 2. 构建并启动（首次会拉取基础镜像、构建前后端镜像）
+docker compose up -d --build
+
+# 3. 查看状态与日志
+docker compose ps
+docker compose logs -f backend
+```
+
+| 项 | 说明 |
+|---|---|
+| 访问入口 | 前端 `http://<服务器IP>:3000`（公开站 + 作者后台）；后端 `http://<服务器IP>:8080/api`（Swagger：`/api/swagger-ui.html`） |
+| 数据库 | `mysql:8.0`，仅容器网络内可访问，**不向宿主机暴露 3306**；表结构由 Flyway 自动创建 |
+| 持久化 | named volume：`mysql-data`（数据库）、`uploads-data`（`/app/uploads` 上传与种子图片）；`docker compose down` 不会删除数据 |
+| 演示数据 | 空库首次启动且 `STACKNOTE_SEED_ENABLED=true` 时由种子器写入；已有用户会跳过（幂等） |
+| 敏感配置 | 全部经服务器本地 `.env` 注入，镜像内不包含 `application-local.yml` 或任何密钥 |
+| 小内存服务器 | 1.7G 内存环境默认 `MYSQL_INNODB_BUFFER_POOL_SIZE=128M`、`JAVA_OPTS=-Xms128m -Xmx320m -XX:MaxMetaspaceSize=160m`；可按需调整 `docker-compose.yml` 中的 `mem_limit` / `JAVA_OPTS` |
+| 镜像源 | 国内服务器可在 `.env` 设 `NPM_REGISTRY=https://registry.npmmirror.com`，并给 Docker 配置镜像加速 |
+
 ---
 
 ## 👤 演示账号

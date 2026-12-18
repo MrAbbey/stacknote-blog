@@ -1,0 +1,20 @@
+# 构建产物
+target/
+
+# 本地上传与种子图片（容器内由 /app/uploads 卷提供）
+uploads/
+
+# 本地敏感配置：含真实数据库凭据与 JWT 密钥，绝不能进入构建上下文与镜像
+src/main/resources/application-local.yml
+.env.local
+
+# 日志
+*.log
+
+# 版本控制与 IDE
+.git
+.gitignore
+.idea/
+*.iml
+.vscode/
+.DS_Store

@@ -1,0 +1,29 @@
+{
+  "OPTIONS_login": {
+    "status": 200,
+    "acao": "http://192.168.79.131:3000"
+  },
+  "POST_login_proxy": {
+    "status": 200,
+    "acao": "http://192.168.79.131:3000",
+    "code": "OK",
+    "role": "ADMIN"
+  },
+  "POST_subscriptions_dup_proxy": {
+    "status": 200,
+    "code": "OK",
+    "alreadySubscribed": true
+  },
+  "browser": {
+    "postsPage": {
+      "rows": 6,
+      "has48": true,
+      "hasExport": true
+    },
+    "editor": {
+      "title": "用 MINA SSHD 复现 Kex 协商失败",
+      "slug": "mina-sshd-reproduce-kex-failure"
+    },
+    "pageerrors": []
+  }
+}

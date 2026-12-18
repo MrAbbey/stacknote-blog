@@ -147,3 +147,31 @@ backend/
 - 定时发布：`PublishScheduler` 每 30 秒扫描到点的定时文章写入 `published_at`；公开接口始终校验 `published_at IS NOT NULL AND published_at <= NOW()`。
 - 登录令牌默认 24 小时，`rememberMe=true` 为 30 天；登出将 `jti` 加入内存黑名单（单实例、重启清空）。
 - 接口错误响应统一为 `{ code, message, data, timestamp }`，错误码见设计文档 §4.7。
+
+## 9. 容器部署（Docker）
+
+`Dockerfile` 为多阶段构建（`maven:3.9-eclipse-temurin-21` 构建 → `eclipse-temurin:21-jre` 运行），构建上下文为 `backend/`；`.dockerignore` 已排除 `target/`、`uploads/`、`application-local.yml` 等，镜像内不含任何本地凭据。
+
+```bash
+docker build -t stacknote-backend:1.0.0 ./backend
+```
+
+容器运行时**不依赖 `application-local.yml`**，全部配置通过环境变量注入（与 `application.yml` 中的占位符一一对应，支持 Spring relaxed binding）：
+
+| 环境变量 | 是否必填 | 说明 |
+|---|---|---|
+| `DB_URL` | 必填 | 如 `jdbc:mysql://mysql:3306/abbey_blog?useUnicode=true&characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=GMT%2B8` |
+| `DB_USERNAME` | 必填 | 数据库用户名 |
+| `DB_PASSWORD` | 必填 | 数据库密码（只放 compose / secret，不进镜像） |
+| `JWT_SECRET` | 必填 | 至少 32 字节随机字符串（`openssl rand -base64 48`），重启须保持一致 |
+| `UPLOAD_DIR` | 可选 | 镜像默认 `/app/uploads`；compose 将持久化 volume 挂载到该目录 |
+| `STACKNOTE_SEED_ENABLED` | 可选 | `true` 时启用演示数据种子（空库首次启动写入，已有用户自动跳过）；默认 `false` |
+| `SPRING_PROFILES_ACTIVE` | 可选 | 建议 `docker`（镜像内无 `application-docker.yml`，仅使用 `application.yml` 占位符）；不设置走默认 `local` 亦可 |
+| `STACKNOTE_CORS_ALLOWED_ORIGINS` | 可选 | 允许的跨域来源，多个用英文逗号分隔；默认 `http://localhost:3000` |
+| `SERVER_PORT` | 可选 | 默认 `8080` |
+| `JAVA_OPTS` | 可选 | 默认 `-Xms128m -Xmx384m -XX:MaxMetaspaceSize=192m`，compose 可按内存调整 |
+
+注意：
+- 容器以非 root 用户 `stacknote`（uid/gid 1001）运行，`/app/uploads` 已归属该用户；若使用宿主机 bind mount，请确保目录对 uid 1001 可写。
+- 镜像构建时尝试安装 `fontconfig` + `fonts-wqy-zenhei` 供 Java2D 生成种子图片；若构建环境 apt 不可达会打印 WARN 并继续，服务可正常启动（`SeedImageGenerator` 已逐张容错）。
+

@@ -1,0 +1,200 @@
+{
+  "ts": "355160",
+  "summary": {
+    "web": {
+      "home": {
+        "p1": [
+          "post-13-6ac12c9b",
+          "post-14-a89f60d7",
+          "post-15-329f2bf0"
+        ],
+        "p2": [
+          "jsch-ssh-negotiation-failure",
+          "post-16-269838f7",
+          "dark-mode-contrast-trap"
+        ]
+      }
+    },
+    "api": {
+      "searchKeywordParam": {
+        "status": 422,
+        "code": "SEARCH_KEYWORD_REQUIRED"
+      },
+      "related": [
+        "对比度计算",
+        "WCAG AA",
+        "深色模式",
+        "正文颜色",
+        "无障碍"
+      ],
+      "subEmail": "test_remote_355160@example.com"
+    },
+    "admin": {
+      "overview": {
+        "metrics": {
+          "totalViews": {
+            "value": 128403,
+            "changePercent": 18.2,
+            "changeLabel": "较上月"
+          },
+          "newSubscribers": {
+            "value": 1286,
+            "changePercent": 9.8,
+            "changeLabel": "较上月"
+          },
+          "monthlyPublished": {
+            "value": 7,
+            "target": 8,
+            "completionPercent": 88,
+            "month": "2026-12",
+            "changeLabel": "本月"
+          },
+          "avgReadingTime": {
+            "value": 8.2,
+            "unit": "min",
+            "changeMinutes": 0.6,
+            "changeLabel": "较上月"
+          }
+        },
+        "counts": {
+          "total": 48,
+          "published": 39,
+          "draft": 6,
+          "reviewing": 3,
+          "scheduled": 0
+        },
+        "activities": 5,
+        "trend": 30
+      },
+      "export": {
+        "ct": "text/csv;charset=UTF-8",
+        "cd": "attachment; filename=\"stacknote-posts-20261218.csv\"",
+        "rows": 48,
+        "cols": 17,
+        "statusCounts": {
+          "已发布": 39,
+          "审核中": 3,
+          "草稿": 6
+        },
+        "draftRows": 6,
+        "authorRows": 14
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "PUB-01",
+      "name": "首页 / 200，SSR HTML 含「最新文章」且首屏 3 篇；/?page=2 为第 2 页 3 篇且与第 1 页不重复",
+      "pass": true,
+      "detail": "首页 200，含「最新文章」；第1页最新文章 3 篇（post-13-6ac12c9b, post-14-a89f60d7, post-15-329f2bf0，与 /api/public/home latest 一致；顶部焦点位 featured=jsch-ssh-negotiation-failure 单独展示），?page=2 200 最新文章 3 篇且与第1页无重复（jsch-ssh-negotiation-failure, post-16-269838f7, dark-mode-contrast-trap）"
+    },
+    {
+      "id": "PUB-02",
+      "name": "首页一级专题筛选参数 /?topic=engineering 200 且仅展示工程实践专题文章",
+      "pass": true,
+      "detail": "/?topic=engineering 200，展示 post-13-6ac12c9b, post-14-a89f60d7, post-15-329f2bf0（均属工程实践，共 17 篇）；?topic=engineering&page=2 200 展示 jsch-ssh-negotiation-failure, post-16-269838f7, before-splitting-monolith（不重复且均属该专题）"
+    },
+    {
+      "id": "PUB-03",
+      "name": "文章详情 /posts/jsch-ssh-negotiation-failure 200 含标题与正文；不存在 slug 返回 404；未发布草稿 slug 返回 404",
+      "pass": true,
+      "detail": "已发布详情 200（HTML 含标题 JSch/SSH、正文与目录）；不存在 slug=404；草稿 slug \"mina-sshd-reproduce-kex-failure\" 公开访问=404"
+    },
+    {
+      "id": "PUB-04",
+      "name": "专题页 /topics/engineering 200 文章列表 5 篇/页且分页正常；其它一级专题 200；/topics 重定向到专题",
+      "pass": true,
+      "detail": "/topics/engineering 200 第1页 5 篇（post-13-6ac12c9b, post-14-a89f60d7, post-15-329f2bf0, jsch-ssh-negotiation-failure, post-16-269838f7），?page=2 200 5 篇不重复；其它一级专题 {\"design-systems\":200,\"productivity\":200,\"engineering-quality\":200,\"weekly-picks\":200} 均 200；/topics → 307 Location: /topics/engineering → 200"
+    },
+    {
+      "id": "PUB-05",
+      "name": "搜索页 /search?q=对比度 200 含结果与 <mark> 高亮；q=性能 200 含结果；无结果 zzzzqqqxx 常规空态；空关键词正常",
+      "pass": true,
+      "detail": "/search?q=对比度 200，含 4 处 <mark> 高亮及结果；?q=性能 200 含结果（API total=12）；?q=zzzzqqqxx 200 空态「未找到与「zzzzqqqxx」相关的内容 / 换个关键词试试」；?q= 200 正常搜索页"
+    },
+    {
+      "id": "PUB-06",
+      "name": "静态资源：首页引用的 CSS/JS 经 3000 端口均 200；种子图片 /api/files/seed/avatar-chenmo.png 200 且为合法 PNG",
+      "pass": true,
+      "detail": "首页引用静态资源 12 个，抽测 12 个全部 200（237a18510a096d49.css=200:32054, webpack-9a775fe07379c901.js=200:3506, 4bd1b696-c023c6e3521b1417.js=200:173019, 255-7494a9ede854e6b1.js=200:174133…）；seed/avatar-chenmo.png 200，7789 字节，PNG 魔数 89 50 4E 47；seed/diagram-jsch.png 200 12739 字节"
+    },
+    {
+      "id": "PUB-07",
+      "name": "登录页 /login 200；未登录访问 /admin 重定向到 /login?redirect=%2Fadmin；/admin/posts 同样拦截",
+      "pass": true,
+      "detail": "/login 200 含登录表单；未登录 /admin → 307 /login?redirect=%2Fadmin；/admin/posts → 307 /login?redirect=%2Fadmin%2Fposts"
+    },
+    {
+      "id": "API-01",
+      "name": "GET /api/public/site 与 /api/public/home（8080 直连 + 3000 代理）200，站点统计 39/5/12",
+      "pass": true,
+      "detail": "[8080] site 200 postCount=39/topic=5/cat=12; home 200 featured=jsch-ssh-negotiation-failure latest=3 hotTags=10；[3000代理] site 200 postCount=39/topic=5/cat=12; home 200 featured=jsch-ssh-negotiation-failure latest=3 hotTags=10"
+    },
+    {
+      "id": "API-02",
+      "name": "文章列表/详情/专题/搜索接口（直连+代理）200 且口径正确：公开 39 篇、分页每页 5、专题 engineering 17 篇、搜索 total 正确",
+      "pass": true,
+      "detail": "[8080] 列表 total=39/每页5/8页、全部=39、详情 200、不存在 404、专题 5 个、engineering=17(子分类5)、专题文章 total=17、搜索对比度 total=3；[3000代理] 列表 total=39/每页5/8页、全部=39、详情 200、不存在 404、专题 5 个、engineering=17(子分类5)、专题文章 total=17、搜索对比度 total=3；参数名核对：契约参数 q 生效；keyword= 返回 422 SEARCH_KEYWORD_REQUIRED（后端契约为 q，前端与文档一致）"
+    },
+    {
+      "id": "API-03",
+      "name": "GET /api/public/search?q=对比度 相关搜索为纯标签名（无「名称,数字」拼接）",
+      "pass": true,
+      "detail": "relatedSearches = [\"对比度计算\",\"WCAG AA\",\"深色模式\",\"正文颜色\",\"无障碍\"]（均为纯标签名，无「名称,数字」拼接）；热词榜 12 条结构正常"
+    },
+    {
+      "id": "API-04",
+      "name": "订阅接口 POST /api/public/subscriptions：唯一测试邮箱 UPDATE 订阅成功；重复提交幂等提示「该邮箱已订阅」",
+      "pass": true,
+      "detail": "首次订阅 test_remote_355160@example.com → 200 alreadySubscribed=false（id=2457）；重复提交（经 3000 代理）→ 200 alreadySubscribed=true 且返回同一条记录 id=2457（幂等，无重复入库）；接口层 message 为通用 \"success\"，用户可见「该邮箱已订阅」提示由前端 SubscribeForm 根据 alreadySubscribed 渲染，另在 UI 验收项 UI-05 实测"
+    },
+    {
+      "id": "API-05",
+      "name": "Swagger UI：/api/swagger-ui.html 302 → /api/swagger-ui/index.html 200，/api/v3/api-docs 200",
+      "pass": true,
+      "detail": "swagger-ui.html 302 → /api/swagger-ui/index.html → 200（734 字节）；/api/v3/api-docs 200 openapi=3.0.1 paths=22"
+    },
+    {
+      "id": "ADM-01",
+      "name": "POST /api/auth/login：ADMIN 演示账号成功拿 token；错误密码 401 + AUTH_INVALID_CREDENTIALS；经 3000 代理登录同样成功",
+      "pass": true,
+      "detail": "ADMIN 登录 200 role=ADMIN expiresIn=2592000s；错误密码 401 code=AUTH_INVALID_CREDENTIALS message=\"邮箱或密码错误\"；经 3000 代理登录 200；AUTHOR lin 登录 200 role=AUTHOR"
+    },
+    {
+      "id": "ADM-02",
+      "name": "GET /api/admin/dashboard/overview 200：总阅读 128400、平均阅读 8.2min、新增订阅 1284、计数 48/39/6/3/0（直连+代理）",
+      "pass": true,
+      "detail": "8080 与 3000 代理均 200：totalViews=128403（远程干净种子基线 128400，与本地测试报告一致；验收中公开详情访问 jsch/wcag 后按同访客同篇去重逐篇 +3）、avgReadingTime=8.2min、newSubscribers=1286（种子基线 1284，含本轮订阅验收新增的测试邮箱）、monthlyPublished=7/8、counts={\"total\":48,\"published\":39,\"draft\":6,\"reviewing\":3,\"scheduled\":0}；readingTrend 30 点、recentActivities 5 条"
+    },
+    {
+      "id": "ADM-03",
+      "name": "GET /api/admin/posts 列表与统计：全部 48、已发布 39、草稿 6、审核中 3；默认 size=10、前端 size=6 生效（分页 8 页）",
+      "pass": true,
+      "detail": "stats 200 total=48 published=39 draft=6 reviewing=3 scheduled=0；默认列表 10 条/页 5 页；size=6 → 6 条/页 共 8 页，page=3 正常；状态筛选 PUBLISHED=39/DRAFT=6/REVIEWING=3；无 token → 401 AUTH_TOKEN_MISSING"
+    },
+    {
+      "id": "ADM-04",
+      "name": "GET /api/admin/posts/export：200 CSV、UTF-8 BOM、48 行数据、17 列、文件名 stacknote-posts-YYYYMMDD.csv；DRAFT 筛 6 行；无令牌 401",
+      "pass": true,
+      "detail": "200 text/csv;charset=UTF-8；attachment; filename=\"stacknote-posts-20261218.csv\"（文件名 stacknote-posts-20261218.csv）；BOM=efbbbf，CRLF；表头 17 列一致；数据 48 行、每行 17 列；状态分布 {\"已发布\":39,\"审核中\":3,\"草稿\":6}；?status=DRAFT → 6 行全为草稿；无令牌 401 AUTH_TOKEN_MISSING；AUTHOR 导出 14 行"
+    },
+    {
+      "id": "ADM-05",
+      "name": "编辑器只读校验：已有草稿/文章详情 200（含 contentMd/分类/标签）；分类选项 /public/topics 200；标签选项 /public/tags/hot 200",
+      "pass": true,
+      "detail": "草稿 id=10「用 MINA SSHD 复现 Kex 协商失败」详情 200（contentMd 2278 字符、categoryId=1、tags=SSH/JSch）；已发布 id=7 详情 200；/public/topics 200 一级专题 5 + 子分类 7；/public/tags/hot 200（直连+代理，10 个）；代理访问后台详情 200"
+    },
+    {
+      "id": "ADM-06",
+      "name": "写入验证：新建测试草稿 → 上传 1x1 PNG 返回 URL 可访问（PNG）→ 删除草稿 → 统计恢复 48/39/6/3；测试后清理",
+      "pass": true,
+      "detail": "新建草稿 id=50 200 → GET 200(DRAFT) → PATCH 200(摘要更新) → 上传 1x1 PNG 200 返回 /api/files/2026/12/4b8b2725f921499a90dc2c016e1f2f87.png（经 8080 69 字节及 3000 代理均 200，PNG 魔数正确）→ 删除 DELETE 200，再查 404；stats 恢复 {\"total\":48,\"published\":39,\"draft\":6,\"reviewing\":3,\"scheduled\":0,\"publishedPercent\":81.3,\"totalChangeFromLastMonth\":6}；残留上传文件 1 个（/api/files/2026/12/4b8b2725f921499a90dc2c016e1f2f87.png，无删除接口，已在报告注明）"
+    },
+    {
+      "id": "ADM-07",
+      "name": "登出 /api/auth/logout 200；登出后旧 token 访问受保护接口 401（黑名单生效）",
+      "pass": true,
+      "detail": "登出 200；已登出 token 访问 /auth/me → 401 AUTH_TOKEN_REVOKED、/admin/posts → 401；另一未登出会话 token 仍有效 200（互不影响）"
+    }
+  ]
+}

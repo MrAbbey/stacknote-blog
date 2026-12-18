@@ -1,0 +1,47 @@
+{
+  "OPTIONS 3080 login Origin=remote": {
+    "status": 403,
+    "acao": null,
+    "body": "Invalid CORS request"
+  },
+  "OPTIONS 3080 login Origin=localhost": {
+    "status": 200,
+    "acao": "http://localhost:3000",
+    "body": ""
+  },
+  "POST 3000 login Origin=remote": {
+    "status": 403,
+    "acao": null,
+    "body": "Invalid CORS request"
+  },
+  "POST 3000 login Origin=localhost": {
+    "status": 200,
+    "acao": "http://localhost:3000",
+    "body": "{\"code\":\"OK\",\"message\":\"success\",\"data\":{\"token\":\"eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJzdGFja25vdGUiLCJzdWIiOiIxIiwiZW1haWwiOiJ5b3VAc3RhY2tub3RlLmRldiIsInJvbGUiOiJBR"
+  },
+  "POST 3000 login no Origin": {
+    "status": 200,
+    "acao": null,
+    "body": "{\"code\":\"OK\",\"message\":\"success\",\"data\":{\"token\":\"eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJzdGFja25vdGUiLCJzdWIiOiIxIiwiZW1haWwiOiJ5b3VAc3RhY2tub3RlLmRldiIsInJvbGUiOiJBR"
+  },
+  "OPTIONS 3000 subs Origin=remote": {
+    "status": 403,
+    "acao": null,
+    "body": "Invalid CORS request"
+  },
+  "POST 8080 subscriptions Origin=remote": {
+    "status": 403,
+    "acao": null,
+    "body": "Invalid CORS request"
+  },
+  "GET 8080 /auth/me Origin=remote": {
+    "status": 403,
+    "acao": null,
+    "body": "Invalid CORS request"
+  },
+  "GET 8080 /auth/me Origin=localhost": {
+    "status": 200,
+    "acao": "http://localhost:3000",
+    "body": "{\"code\":\"OK\",\"message\":\"success\",\"data\":{\"id\":1,\"email\":\"you@stacknote.dev\",\"displayName\":\"陈默\",\"avatarUrl\":\"/api/files/seed/avatar-chenmo.png\",\"title\":\"高级工程师\",\""
+  }
+}

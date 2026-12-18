@@ -1,0 +1,30 @@
+# 依赖与构建产物
+node_modules
+.next
+.next-*
+out
+*.tsbuildinfo
+next-env.d.ts
+
+# 本地环境变量（敏感配置不入镜像，构建参数由 Dockerfile ARG/ENV 注入）
+.env
+.env.local
+.env.*.local
+
+# 日志与调试
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# 版本控制与编辑器
+.git
+.gitignore
+.idea
+.vscode
+.DS_Store
+Thumbs.db
+
+# 容器定义自身（无需进入构建上下文）
+Dockerfile
+.dockerignore

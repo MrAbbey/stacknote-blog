@@ -1,0 +1,60 @@
+{
+  "ts": "360774",
+  "subEmail": "test_remote_355160@example.com",
+  "results": [
+    {
+      "id": "UI-01",
+      "name": "移动端 390 首页：无横向溢出，「最新文章」3 篇卡片正常展示",
+      "pass": true,
+      "detail": "390×844 首页 clientWidth=390 scrollWidth=390（无横向溢出）；「最新文章」区 3 篇卡片；0 pageerror"
+    },
+    {
+      "id": "UI-02",
+      "name": "移动端 390 后台工作台：登录后无横向溢出，底部 Tab 栏「工作台/文章/我的」完整，「我的」可点开账户弹层",
+      "pass": false,
+      "detail": "page.waitForURL: Timeout 30000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================"
+    },
+    {
+      "id": "UI-03",
+      "name": "文章详情 /posts/jsch-ssh-negotiation-failure 在 1440 与 390 均无横向溢出，正文/代码块/目录正常",
+      "pass": true,
+      "detail": "1440px: cw=1440 sw=1440；代码块2 标题26 图2 ｜ 390px: cw=390 sw=390；代码块2 标题26 图2；0 pageerror"
+    },
+    {
+      "id": "UI-04",
+      "name": "移动端 390 搜索页 /search?q=对比度：无横向溢出，含 <mark> 高亮与结果",
+      "pass": true,
+      "detail": "390×844 搜索页 cw=390 sw=390；<mark> 高亮 4 处，结果含「对比度」"
+    },
+    {
+      "id": "UI-05",
+      "name": "首页订阅表单提交已订阅邮箱：显示「该邮箱已订阅」提示（接口 alreadySubscribed=true → 前端文案）",
+      "pass": false,
+      "detail": "duplicate hint missing: 跳到正文 S StackNote 文章 专题 归档 关于 订阅 本周精选 工程实践 JSch 算法协商失败：一次 SSH 握手超时的完整排查 从抓包到源码断点，还原生产环境 SSH 握手失败的根因，并给出可落地的临时规避与长期修复方案。 陈默 · 2026-12-09 · 12 分钟阅读 最新文章 共 39 篇 · 每周更新 全部 工程实践 设计系统 效率工具 工程实践 · 10 分钟阅读 Java 21 虚拟线程在批处理任务中的取舍 围绕「Java 21 虚拟线程在批处理任务中的取舍」的一次完整梳理，记录踩过的坑与可直接复用的做法。 陈默 · 2026-12-15 工程实践 · 9 分钟阅读"
+    },
+    {
+      "id": "UI-06",
+      "name": "编辑器未保存离开确认：填标题后点返回弹出「有尚未保存的修改」（取消/放弃修改并离开/保存草稿并离开）；取消留在原页，放弃离开不落库",
+      "pass": false,
+      "detail": "page.waitForURL: Timeout 30000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================"
+    },
+    {
+      "id": "UI-07",
+      "name": "编辑器 Slug 冲突提示：已有草稿改为已占用 slug 点存草稿 → 字段级「Slug 已存在」+ aria-invalid，不保存、不改库",
+      "pass": false,
+      "detail": "page.waitForURL: Timeout 30000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================"
+    },
+    {
+      "id": "UI-08-cleanup",
+      "name": "清理长难词测试文章并核对统计",
+      "pass": true,
+      "detail": "DELETE 200；stats={\"total\":48,\"published\":39,\"draft\":6,\"reviewing\":3,\"scheduled\":0,\"publishedPercent\":81.3,\"totalChangeFromLastMonth\":6}"
+    },
+    {
+      "id": "UI-08",
+      "name": "长难词文章（普通段落 300 字符不可断词 / 长 URL / 行内代码 / 长代码行）：1440 与 390 不撑破页面，段落换行、代码块内滚动",
+      "pass": true,
+      "detail": "临时测试文章 id=51 slug=360774 发布为 PUBLISHED 后验证：1440px: cw=1440 sw=1440; 长词段落 760/760 换行; 长URL段落 760/760 换行; 代码块 pre scrollW=2099>clientW=758 块内滚动 ｜ 390px: cw=390 sw=390; 长词段落 358/358 换行; 长URL段落 358/358 换行; 代码块 pre scrollW=2099>clientW=356 块内滚动；验证后已删除该测试文章"
+    }
+  ]
+}

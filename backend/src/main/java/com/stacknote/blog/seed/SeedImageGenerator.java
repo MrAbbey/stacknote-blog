@@ -22,15 +22,37 @@ public final class SeedImageGenerator {
     public static void generateAll(Path seedDir) {
         try {
             Files.createDirectories(seedDir);
-            writeAvatar(seedDir.resolve("avatar-chenmo.png"), "陈", new Color(0xFF5A36));
-            writeAvatar(seedDir.resolve("avatar-linzhixia.png"), "林", new Color(0x4CC9F0));
-            writeAvatar(seedDir.resolve("avatar-zhouye.png"), "周", new Color(0x9BE15D));
-            writeDiagram(seedDir.resolve("diagram-jsch.png"), new Color(0xFF5A36), new Color(0x4CC9F0), 0);
-            writeDiagram(seedDir.resolve("diagram-contrast.png"), new Color(0x4CC9F0), new Color(0xFF5A36), 1);
-            writeDiagram(seedDir.resolve("diagram-pipeline.png"), new Color(0xFF5A36), new Color(0x9BE15D), 2);
-            log.info("种子图片已生成到 {}", seedDir);
         } catch (Exception e) {
-            log.error("生成种子图片失败", e);
+            log.error("创建种子图片目录失败: {}", seedDir, e);
+            return;
+        }
+        // 逐张生成并各自兜底：容器内缺少字体/fontconfig 时单张失败不影响其余图片，也不影响服务启动
+        generateQuietly(seedDir.resolve("avatar-chenmo.png"),
+                () -> writeAvatar(seedDir.resolve("avatar-chenmo.png"), "陈", new Color(0xFF5A36)));
+        generateQuietly(seedDir.resolve("avatar-linzhixia.png"),
+                () -> writeAvatar(seedDir.resolve("avatar-linzhixia.png"), "林", new Color(0x4CC9F0)));
+        generateQuietly(seedDir.resolve("avatar-zhouye.png"),
+                () -> writeAvatar(seedDir.resolve("avatar-zhouye.png"), "周", new Color(0x9BE15D)));
+        generateQuietly(seedDir.resolve("diagram-jsch.png"),
+                () -> writeDiagram(seedDir.resolve("diagram-jsch.png"), new Color(0xFF5A36), new Color(0x4CC9F0), 0));
+        generateQuietly(seedDir.resolve("diagram-contrast.png"),
+                () -> writeDiagram(seedDir.resolve("diagram-contrast.png"), new Color(0x4CC9F0), new Color(0xFF5A36), 1));
+        generateQuietly(seedDir.resolve("diagram-pipeline.png"),
+                () -> writeDiagram(seedDir.resolve("diagram-pipeline.png"), new Color(0xFF5A36), new Color(0x9BE15D), 2));
+        log.info("种子图片已生成到 {}", seedDir);
+    }
+
+    @FunctionalInterface
+    private interface ImageTask {
+        void run() throws Exception;
+    }
+
+    private static void generateQuietly(Path file, ImageTask task) {
+        try {
+            task.run();
+        } catch (Throwable t) {
+            // 捕获 Throwable：无字体环境下的 Java2D 字体初始化可能抛出 Error 而非 Exception
+            log.warn("生成种子图片失败（不影响服务运行）: {} - {}", file.getFileName(), t.toString());
         }
     }
 

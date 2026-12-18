@@ -1,0 +1,48 @@
+{
+  "ts": "574443",
+  "subEmail": "test_remote_355160@example.com",
+  "results": [
+    {
+      "id": "UI-01",
+      "name": "移动端 390 首页：无横向溢出，「最新文章」3 篇卡片正常展示",
+      "pass": true,
+      "detail": "390×844 首页 clientWidth=390 scrollWidth=390（无横向溢出）；「最新文章」区 3 篇卡片；0 pageerror"
+    },
+    {
+      "id": "UI-02",
+      "name": "移动端 390 后台工作台：登录后无横向溢出，底部 Tab 栏「工作台/文章/我的」完整，「我的」可点开账户弹层",
+      "pass": true,
+      "detail": "390×844 工作台 clientWidth=390 scrollWidth=390（无溢出）；底部 Tab 栏「工作台 文章 新建 我的」x=0 w=390 位于视口内；点「我的」打开账户弹层（含我的账户/退出登录）"
+    },
+    {
+      "id": "UI-03",
+      "name": "文章详情 /posts/jsch-ssh-negotiation-failure 在 1440 与 390 均无横向溢出，正文/代码块/目录正常",
+      "pass": true,
+      "detail": "1440px: cw=1440 sw=1440；代码块2 标题26 图2 ｜ 390px: cw=390 sw=390；代码块2 标题26 图2；0 pageerror"
+    },
+    {
+      "id": "UI-04",
+      "name": "移动端 390 搜索页 /search?q=对比度：无横向溢出，含 <mark> 高亮与结果",
+      "pass": true,
+      "detail": "390×844 搜索页 cw=390 sw=390；<mark> 高亮 4 处，结果含「对比度」"
+    },
+    {
+      "id": "UI-05",
+      "name": "首页订阅表单提交已订阅邮箱：显示「该邮箱已订阅」提示（接口 alreadySubscribed=true → 前端文案）",
+      "pass": true,
+      "detail": "在首页「订阅更新」表单输入已订阅邮箱 test_remote_355160@example.com → 成功提示「该邮箱已订阅，感谢关注！」（toast/表单状态），与接口 alreadySubscribed=true 一致"
+    },
+    {
+      "id": "UI-06",
+      "name": "编辑器未保存离开确认：填标题后点返回弹出「有尚未保存的修改」（取消/放弃修改并离开/保存草稿并离开）；取消留在原页，放弃离开不落库",
+      "pass": true,
+      "detail": "未保存填标题「测试_远程验收_未保存_574443」点返回 → 弹窗「有尚未保存的修改」含 取消/放弃修改并离开/保存草稿并离开；取消 → 留在 /admin/posts/new 且标题保留；放弃修改并离开 → 跳 /admin/posts，后台按关键词查询 0 条（未落库）"
+    },
+    {
+      "id": "UI-07",
+      "name": "编辑器 Slug 冲突提示：已有草稿改为已占用 slug 点存草稿 → 字段级「Slug 已存在」+ aria-invalid，不保存、不改库",
+      "pass": true,
+      "detail": "草稿 id=10 编辑页把 slug 改为 jsch-ssh-negotiation-failure 点存草稿 → 停留编辑页，Slug 字段下显示「Slug 已存在」且 aria-invalid=true；后台核对 id=10 的 slug（mina-sshd-reproduce-kex-failure）、updatedAt（2026-12-17T14:30:00+08:00）均未变，未产生写入"
+    }
+  ]
+}
